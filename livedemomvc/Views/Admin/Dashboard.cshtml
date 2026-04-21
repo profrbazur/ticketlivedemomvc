@@ -1,30 +1,38 @@
 ﻿@{
-    ViewData["Title"] = "Dashboard";
+    ViewData["Title"] = "Admin Dashboard";
     ViewBag.UserInfo = "Welcome, Admin";
 }
 
-<div class="container">
-    <partial name="_AdminSidebar" />
+<h2 class="fw-bold mb-4">Admin Dashboard</h2>
 
-    <div class="main-content">
-        <div class="page-title">
-            <h1>Dashboard</h1>
-            <p>Simple dashboard placeholder for the ticketing system.</p>
-        </div>
+<div class="row">
 
-        <div class="card-grid">
-            <div class="card">
-                <h3>Total Tickets</h3>
-                <p>Placeholder value</p>
-            </div>
-            <div class="card">
-                <h3>Open Tickets</h3>
-                <p>Placeholder value</p>
-            </div>
-            <div class="card">
-                <h3>Resolved Tickets</h3>
-                <p>Placeholder value</p>
-            </div>
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Total Tickets</h6>
+            <h3>120</h3>
         </div>
     </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Open Tickets</h6>
+            <h3>45</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Resolved</h6>
+            <h3>60</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h6>Pending</h6>
+            <h3>15</h3>
+        </div>
+    </div>
+
 </div>

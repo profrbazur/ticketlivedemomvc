@@ -1,4 +1,12 @@
-﻿<div class="navbar">
-    <div class="title">Ticketing System</div>
-    <div class="user-info">@ViewBag.UserInfo</div>
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var isLoginPage = controller == "Home" && action == "Login";
+}
+
+<div class="top-navbar">
+    <div class="app-title">Ticketing System</div>
+    <div class="user-info">
+        @(isLoginPage ? "Demo UI" : (ViewBag.UserInfo ?? "Welcome"))
+    </div>
 </div>

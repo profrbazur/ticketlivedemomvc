@@ -1,20 +1,182 @@
 ﻿@{
-    ViewData["Title"] = "Employee";
+    ViewData["Title"] = "Employee Management";
     ViewBag.UserInfo = "Welcome, Admin";
 }
 
-<div class="container">
-    <partial name="_AdminSidebar" />
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Employee Management</h2>
+        <p class="text-muted mb-0">Manage employee records, departments, and account status.</p>
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+        + Add Employee
+    </button>
+</div>
 
-    <div class="main-content">
-        <div class="page-title">
-            <h1>Employee</h1>
-            <p>Simple employee page placeholder for demo purposes.</p>
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Search Employee</label>
+                <input type="text" class="form-control" placeholder="Search by name, email, or department">
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Department</label>
+                <select class="form-select">
+                    <option selected>All Departments</option>
+                    <option>IT</option>
+                    <option>HR</option>
+                    <option>Finance</option>
+                    <option>Operations</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Status</label>
+                <select class="form-select">
+                    <option selected>All Status</option>
+                    <option>Active</option>
+                    <option>Inactive</option>
+                    <option>On Leave</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-outline-secondary w-100">Filter</button>
+            </div>
         </div>
+    </div>
+</div>
 
-        <div class="placeholder-box">
-            <h3>Employee Management Area</h3>
-            <p>This section can later contain employee list, employee details, and employee actions.</p>
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">Employee List</h5>
+        <span class="text-muted small">Showing 3 employee(s)</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Employee Code</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>EMP-1001</td>
+                    <td>John Doe</td>
+                    <td>john.doe@company.com</td>
+                    <td>IT Department</td>
+                    <td>Senior Developer</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-outline-warning me-1">Edit</button>
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>EMP-1002</td>
+                    <td>Jane Smith</td>
+                    <td>jane.smith@company.com</td>
+                    <td>Human Resources</td>
+                    <td>HR Manager</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-outline-warning me-1">Edit</button>
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>EMP-1003</td>
+                    <td>Robert Wilson</td>
+                    <td>r.wilson@company.com</td>
+                    <td>Finance</td>
+                    <td>Accountant</td>
+                    <td><span class="badge bg-secondary">On Leave</span></td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-outline-warning me-1">Edit</button>
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="addEmployeeModalLabel">Add New Employee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" placeholder="Enter first name">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" placeholder="Enter last name">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="Enter email address">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Department</label>
+                            <select class="form-select">
+                                <option selected disabled>Select department</option>
+                                <option>IT Department</option>
+                                <option>Human Resources</option>
+                                <option>Finance</option>
+                                <option>Operations</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Role</label>
+                            <select class="form-select">
+                                <option selected disabled>Select role</option>
+                                <option>Admin</option>
+                                <option>Manager</option>
+                                <option>Employee</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option selected>Active</option>
+                                <option>Inactive</option>
+                                <option>On Leave</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Save Employee</button>
+            </div>
         </div>
     </div>
 </div>
