@@ -1,0 +1,14 @@
+﻿<div class="sidebar">
+    <h3>MANAGER MENU</h3>
+
+    <a asp-controller="Manager" asp-action="Dashboard"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+        Dashboard
+    </a>
+
+    <a href="#">All Tickets</a>
+    <a href="#">Assign Tickets</a>
+    <a href="#">Reports</a>
+    <a href="#">Team Management</a>
+    <a asp-controller="Home" asp-action="Index">Logout</a>
+</div>

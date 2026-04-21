@@ -1,0 +1,25 @@
+﻿<div class="sidebar">
+    <h3>MENU</h3>
+
+    <a asp-controller="Admin" asp-action="Dashboard"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+        Dashboard
+    </a>
+
+    <a asp-controller="Admin" asp-action="Employee"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Employee" ? "active" : "")">
+        Employee
+    </a>
+
+    <a asp-controller="Admin" asp-action="Tickets"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Tickets" ? "active" : "")">
+        Tickets
+    </a>
+
+    <a asp-controller="Admin" asp-action="SystemSettings"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "SystemSettings" ? "active" : "")">
+        System Settings
+    </a>
+
+    <a asp-controller="Home" asp-action="Index">Logout</a>
+</div>

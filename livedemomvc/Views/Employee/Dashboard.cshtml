@@ -1,5 +1,6 @@
 ﻿@{
     ViewData["Title"] = "Employee Dashboard";
+    ViewBag.UserInfo = "Employee";
 }
 
 <!DOCTYPE html>
@@ -92,20 +93,10 @@
 </head>
 <body>
 
-    <div class="navbar">
-        <div class="title">Ticketing System</div>
-        <div class="user-info">Employee</div>
-    </div>
+    <partial name="_Navbar" />
 
     <div class="container">
-        <div class="sidebar">
-            <h3>EMPLOYEE MENU</h3>
-            <a asp-controller="Employee" asp-action="Dashboard" class="active">Dashboard</a>
-            <a href="#">My Tickets</a>
-            <a href="#">Create Ticket</a>
-            <a href="#">Profile</a>
-            <a asp-controller="Home" asp-action="Index">Logout</a>
-        </div>
+        <partial name="_EmployeeSidebar" />
 
         <div class="main">
             <h1>Employee Dashboard</h1>

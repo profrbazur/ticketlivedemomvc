@@ -1,0 +1,13 @@
+﻿<div class="sidebar">
+    <h3>EMPLOYEE MENU</h3>
+
+    <a asp-controller="Employee" asp-action="Dashboard"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+        Dashboard
+    </a>
+
+    <a href="#">My Tickets</a>
+    <a href="#">Create Ticket</a>
+    <a href="#">Profile</a>
+    <a asp-controller="Home" asp-action="Index">Logout</a>
+</div>

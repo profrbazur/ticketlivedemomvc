@@ -1,5 +1,6 @@
 ﻿@{
-    ViewData["Title"] = "Manager Dashboard";
+    ViewData["Title"] = "Employee Dashboard";
+    ViewBag.UserInfo = "Employee";
 }
 
 <!DOCTYPE html>
@@ -7,8 +8,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manager Dashboard</title>
-
+    <title>Employee Dashboard</title>
     <style>
             * {
                 margin: 0;
@@ -31,8 +31,9 @@
                 justify-content: space-between;
                 padding: 0 20px;
                 position: fixed;
-                width: 100%;
                 top: 0;
+                left: 0;
+                right: 0;
             }
 
                 .navbar .title {
@@ -92,34 +93,23 @@
 </head>
 <body>
 
-    <div class="navbar">
-        <div class="title">Ticketing System</div>
-        <div class="user-info">Manager</div>
-    </div>
+    <partial name="_Navbar" />
 
     <div class="container">
-        <div class="sidebar">
-            <h3>MANAGER MENU</h3>
-            <a asp-controller="Manager" asp-action="Dashboard" class="active">Dashboard</a>
-            <a href="#">All Tickets</a>
-            <a href="#">Assign Tickets</a>
-            <a href="#">Reports</a>
-            <a href="#">Team Management</a>
-            <a asp-controller="Home" asp-action="Index">Logout</a>
-        </div>
+        <partial name="_EmployeeSidebar" />
 
         <div class="main">
-            <h1>Manager Dashboard</h1>
-            <p>Minimal placeholder for manager role.</p>
+            <h1>Employee Dashboard</h1>
+            <p>Minimal placeholder for employee role.</p>
 
             <div class="card">
-                <h3>All Tickets</h3>
-                <p>Overview of all tickets will appear here.</p>
+                <h3>My Tickets</h3>
+                <p>List of assigned tickets will appear here.</p>
             </div>
 
             <div class="card">
-                <h3>Reports</h3>
-                <p>Analytics and reports will appear here.</p>
+                <h3>Create Ticket</h3>
+                <p>Form for creating new ticket will appear here.</p>
             </div>
         </div>
     </div>
