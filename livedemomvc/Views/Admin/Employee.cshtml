@@ -1,4 +1,6 @@
-﻿@{
+﻿@model livedemomvc.ViewModels.EmployeeManagementViewModel
+
+@{
     ViewData["Title"] = "Employee Management";
     ViewBag.UserInfo = "Welcome, Admin";
 }
@@ -13,20 +15,28 @@
     </button>
 </div>
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body">
         <div class="row g-3 align-items-end">
             <div class="col-md-4">
                 <label class="form-label fw-semibold">Search Employee</label>
-                <input type="text" class="form-control" placeholder="Search by name, email, or department">
+                <input type="text" class="form-control" placeholder="UI only for now">
             </div>
 
             <div class="col-md-3">
                 <label class="form-label fw-semibold">Department</label>
                 <select class="form-select">
                     <option selected>All Departments</option>
-                    <option>IT</option>
-                    <option>HR</option>
+                    <option>IT Department</option>
+                    <option>Human Resources</option>
                     <option>Finance</option>
                     <option>Operations</option>
                 </select>
@@ -43,7 +53,7 @@
             </div>
 
             <div class="col-md-2">
-                <button class="btn btn-outline-secondary w-100">Filter</button>
+                <button class="btn btn-outline-secondary w-100" type="button">Filter</button>
             </div>
         </div>
     </div>
@@ -52,7 +62,7 @@
 <div class="card shadow-sm border-0">
     <div class="card-header bg-white d-flex justify-content-between align-items-center">
         <h5 class="mb-0 fw-bold">Employee List</h5>
-        <span class="text-muted small">Showing 3 employee(s)</span>
+        <span class="text-muted small">Showing @Model.Employees.Count employee(s)</span>
     </div>
 
     <div class="table-responsive">
@@ -70,45 +80,63 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>EMP-1001</td>
-                    <td>John Doe</td>
-                    <td>john.doe@company.com</td>
-                    <td>IT Department</td>
-                    <td>Senior Developer</td>
-                    <td><span class="badge bg-success">Active</span></td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning me-1">Edit</button>
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>EMP-1002</td>
-                    <td>Jane Smith</td>
-                    <td>jane.smith@company.com</td>
-                    <td>Human Resources</td>
-                    <td>HR Manager</td>
-                    <td><span class="badge bg-success">Active</span></td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning me-1">Edit</button>
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>EMP-1003</td>
-                    <td>Robert Wilson</td>
-                    <td>r.wilson@company.com</td>
-                    <td>Finance</td>
-                    <td>Accountant</td>
-                    <td><span class="badge bg-secondary">On Leave</span></td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning me-1">Edit</button>
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
-                    </td>
-                </tr>
+                @if (Model.Employees.Any())
+                {
+                    int rowNumber = 1;
+                    foreach (var employee in Model.Employees)
+                    {
+                        <tr>
+                            <td>@rowNumber</td>
+                            <td>@employee.EmployeeCode</td>
+                            <td>@employee.FullName</td>
+                            <td>@employee.Email</td>
+                            <td>@employee.Department</td>
+                            <td>@employee.Role</td>
+                            <td>
+                                @if (employee.Status == "Active")
+                                {
+                                    <span class="badge bg-success">@employee.Status</span>
+                                }
+                                else if (employee.Status == "On Leave")
+                                {
+                                    <span class="badge bg-secondary">@employee.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">@employee.Status</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a asp-controller="Admin"
+                                   asp-action="EditEmployee"
+                                   asp-route-id="@employee.Id"
+                                   class="btn btn-sm btn-outline-warning me-1">
+                                    Edit
+                                </a>
+
+                                <form asp-controller="Admin"
+                                      asp-action="DeleteEmployee"
+                                      asp-route-id="@employee.Id"
+                                      method="post"
+                                      class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Are you sure you want to delete this employee?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        rowNumber++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-muted">No employees found.</td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
@@ -117,66 +145,193 @@
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title fw-bold" id="addEmployeeModalLabel">Add New Employee</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
+            <form asp-controller="Admin" asp-action="CreateEmployee" method="post">
+                @Html.AntiForgeryToken()
 
-            <div class="modal-body">
-                <form>
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="addEmployeeModalLabel">Add New Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">First Name</label>
-                            <input type="text" class="form-control" placeholder="Enter first name">
+                            <label asp-for="EmployeeCode" class="form-label"></label>
+                            <input asp-for="EmployeeCode" class="form-control" placeholder="Enter employee code" />
+                            <span asp-validation-for="EmployeeCode" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Last Name</label>
-                            <input type="text" class="form-control" placeholder="Enter last name">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Email Address</label>
-                            <input type="email" class="form-control" placeholder="Enter email address">
+                            <label asp-for="FirstName" class="form-label"></label>
+                            <input asp-for="FirstName" class="form-control" placeholder="Enter first name" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Department</label>
-                            <select class="form-select">
-                                <option selected disabled>Select department</option>
+                            <label asp-for="LastName" class="form-label"></label>
+                            <input asp-for="LastName" class="form-control" placeholder="Enter last name" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Department" class="form-label"></label>
+                            <select asp-for="Department" class="form-select">
+                                <option value="">Select department</option>
                                 <option>IT Department</option>
                                 <option>Human Resources</option>
                                 <option>Finance</option>
                                 <option>Operations</option>
                             </select>
+                            <span asp-validation-for="Department" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Role</label>
-                            <select class="form-select">
-                                <option selected disabled>Select role</option>
+                            <label asp-for="Role" class="form-label"></label>
+                            <select asp-for="Role" class="form-select">
+                                <option value="">Select role</option>
                                 <option>Admin</option>
                                 <option>Manager</option>
                                 <option>Employee</option>
+                                <option>Senior Developer</option>
+                                <option>HR Manager</option>
+                                <option>Accountant</option>
                             </select>
+                            <span asp-validation-for="Role" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Status</label>
-                            <select class="form-select">
-                                <option selected>Active</option>
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select">
+                                <option>Active</option>
                                 <option>Inactive</option>
                                 <option>On Leave</option>
                             </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
                         </div>
                     </div>
-                </form>
-            </div>
+                </div>
 
-            <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary">Save Employee</button>
-            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Employee</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="editEmployeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form asp-controller="Admin" asp-action="UpdateEmployee" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="editEmployeeModalLabel">Edit Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="EmployeeCode" class="form-label"></label>
+                            <input asp-for="EmployeeCode" class="form-control" />
+                            <span asp-validation-for="EmployeeCode" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="FirstName" class="form-label"></label>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="LastName" class="form-label"></label>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Department" class="form-label"></label>
+                            <select asp-for="Department" class="form-select">
+                                <option value="">Select department</option>
+                                <option>IT Department</option>
+                                <option>Human Resources</option>
+                                <option>Finance</option>
+                                <option>Operations</option>
+                            </select>
+                            <span asp-validation-for="Department" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Role" class="form-label"></label>
+                            <select asp-for="Role" class="form-select">
+                                <option value="">Select role</option>
+                                <option>Admin</option>
+                                <option>Manager</option>
+                                <option>Employee</option>
+                                <option>Senior Developer</option>
+                                <option>HR Manager</option>
+                                <option>Accountant</option>
+                            </select>
+                            <span asp-validation-for="Role" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select">
+                                <option>Active</option>
+                                <option>Inactive</option>
+                                <option>On Leave</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        window.addEventListener('load', function () {
+            var shouldOpenAddModal = '@(ViewBag.OpenAddModal ?? false)'.toLowerCase();
+            var shouldOpenEditModal = '@(ViewBag.OpenEditModal ?? false)'.toLowerCase();
+
+            if (shouldOpenAddModal === 'true') {
+                var addModal = new bootstrap.Modal(document.getElementById('addEmployeeModal'));
+                addModal.show();
+            }
+
+            if (shouldOpenEditModal === 'true') {
+                var editModal = new bootstrap.Modal(document.getElementById('editEmployeeModal'));
+                editModal.show();
+            }
+        });
+    </script>
+}
