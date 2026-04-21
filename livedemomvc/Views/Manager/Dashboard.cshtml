@@ -1,118 +1,23 @@
 ﻿@{
-    ViewData["Title"] = "Employee Dashboard";
-    ViewBag.UserInfo = "Employee";
+    ViewData["Title"] = "Manager Dashboard";
+    ViewBag.UserInfo = "Manager";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Employee Dashboard</title>
-    <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-                font-family: Arial, sans-serif;
-            }
+<div class="container">
+    <partial name="_ManagerSidebar" />
 
-            body {
-                background-color: #f4f6f8;
-                color: #333;
-            }
+    <div class="main">
+        <h1>Manager Dashboard</h1>
+        <p>Minimal placeholder for manager role.</p>
 
-            .navbar {
-                height: 60px;
-                background-color: #1f2937;
-                color: white;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 0 20px;
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-            }
+        <div class="card">
+            <h3>All Tickets</h3>
+            <p>Overview of all tickets will appear here.</p>
+        </div>
 
-                .navbar .title {
-                    font-weight: bold;
-                    font-size: 20px;
-                }
-
-                .navbar .user-info {
-                    font-size: 14px;
-                    color: #d1d5db;
-                }
-
-            .container {
-                display: flex;
-                margin-top: 60px;
-            }
-
-            .sidebar {
-                width: 220px;
-                background-color: #111827;
-                color: white;
-                min-height: calc(100vh - 60px);
-                padding-top: 20px;
-            }
-
-                .sidebar h3 {
-                    padding: 0 20px 15px;
-                    font-size: 14px;
-                    color: #9ca3af;
-                }
-
-                .sidebar a {
-                    display: block;
-                    padding: 12px 20px;
-                    color: #f9fafb;
-                    text-decoration: none;
-                }
-
-                    .sidebar a:hover,
-                    .sidebar a.active {
-                        background-color: #374151;
-                    }
-
-            .main {
-                flex: 1;
-                padding: 30px;
-            }
-
-            .card {
-                background: white;
-                padding: 20px;
-                border-radius: 8px;
-                margin-top: 20px;
-                box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-            }
-    </style>
-</head>
-<body>
-
-    <partial name="_Navbar" />
-
-    <div class="container">
-        <partial name="_EmployeeSidebar" />
-
-        <div class="main">
-            <h1>Employee Dashboard</h1>
-            <p>Minimal placeholder for employee role.</p>
-
-            <div class="card">
-                <h3>My Tickets</h3>
-                <p>List of assigned tickets will appear here.</p>
-            </div>
-
-            <div class="card">
-                <h3>Create Ticket</h3>
-                <p>Form for creating new ticket will appear here.</p>
-            </div>
+        <div class="card">
+            <h3>Reports</h3>
+            <p>Analytics and reports will appear here.</p>
         </div>
     </div>
-
-</body>
-</html>
+</div>

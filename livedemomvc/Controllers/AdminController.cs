@@ -23,6 +23,12 @@ namespace livedemomvc.Controllers
         {
             return View();
         }
+
+        public IActionResult Reports()
+        {
+            return View();
+        }
+
     }
 }
 

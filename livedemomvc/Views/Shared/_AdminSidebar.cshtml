@@ -21,5 +21,11 @@
         System Settings
     </a>
 
+    <a asp-controller="Admin" asp-action="Reports"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Reports" ? "active" : "")">
+        Reports
+    </a>
+
+
     <a asp-controller="Home" asp-action="Index">Logout</a>
 </div>
