@@ -20,9 +20,9 @@ namespace livedemomvc.Controllers
         [HttpPost]
         public IActionResult Login(LoginViewModel model)
         {
-            if (string.IsNullOrWhiteSpace(model.Username))
+            if (!ModelState.IsValid)
             {
-                ViewBag.ErrorMessage = "Please enter a username.";
+                ViewBag.ErrorMessage = "Please correct the validation errors.";
                 return View(model);
             }
 
