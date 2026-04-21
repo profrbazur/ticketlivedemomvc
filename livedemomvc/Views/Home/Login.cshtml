@@ -1,4 +1,6 @@
-﻿@{
+﻿@model livedemomvc.ViewModels.LoginViewModel
+
+@{
     ViewData["Title"] = "Login";
     ViewBag.UserInfo = "Demo UI";
 }
@@ -17,13 +19,13 @@
 
             <form asp-controller="Home" asp-action="Login" method="post">
                 <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" name="username" placeholder="Enter username" required />
+                    <label asp-for="Username">Username</label>
+                    <input asp-for="Username" placeholder="Enter username" />
                 </div>
 
                 <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" placeholder="Enter password" required />
+                    <label asp-for="Password">Password</label>
+                    <input asp-for="Password" type="password" placeholder="Enter password" />
                 </div>
 
                 <button type="submit" class="login-btn">Login</button>

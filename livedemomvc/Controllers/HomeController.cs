@@ -1,29 +1,32 @@
 using Microsoft.AspNetCore.Mvc;
+using livedemomvc.ViewModels;
 
 namespace livedemomvc.Controllers
 {
     public class HomeController : Controller
     {
+        [HttpGet]
         public IActionResult Index()
         {
-            return View("Login");
+            return View("Login", new LoginViewModel());
         }
 
+        [HttpGet]
         public IActionResult Login()
         {
-            return View();
+            return View(new LoginViewModel());
         }
 
         [HttpPost]
-        public IActionResult Login(string username, string password)
+        public IActionResult Login(LoginViewModel model)
         {
-            if (string.IsNullOrWhiteSpace(username))
+            if (string.IsNullOrWhiteSpace(model.Username))
             {
                 ViewBag.ErrorMessage = "Please enter a username.";
-                return View();
+                return View(model);
             }
 
-            username = username.Trim().ToLower();
+            string username = model.Username.Trim().ToLower();
 
             if (username == "admin")
             {
@@ -39,7 +42,7 @@ namespace livedemomvc.Controllers
             }
 
             ViewBag.ErrorMessage = "Invalid demo username. Use admin, employee, or manager.";
-            return View();
+            return View(model);
         }
     }
 }
