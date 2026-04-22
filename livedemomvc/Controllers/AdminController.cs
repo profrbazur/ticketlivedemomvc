@@ -1,11 +1,13 @@
 ﻿using livedemomvc.Data;
 using livedemomvc.Models;
 using livedemomvc.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace livedemomvc.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -22,14 +24,14 @@ namespace livedemomvc.Controllers
 
         public IActionResult Dashboard()
         {
-            ViewBag.UserInfo = "Welcome, Admin";
+            ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
             return View();
         }
 
         [HttpGet]
         public async Task<IActionResult> Employee()
         {
-            ViewBag.UserInfo = "Welcome, Admin";
+            ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
 
             var viewModel = new EmployeeManagementViewModel
             {
@@ -49,7 +51,7 @@ namespace livedemomvc.Controllers
 
             if (!ModelState.IsValid)
             {
-                ViewBag.UserInfo = "Welcome, Admin";
+                ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
                 model.Employees = await _context.Employees
                     .OrderBy(e => e.Id)
                     .ToListAsync();
@@ -81,9 +83,9 @@ namespace livedemomvc.Controllers
                 Email = model.Email,
                 Department = model.Department,
                 Role = model.Role,
+                LoginRole = model.LoginRole,
                 Username = model.Username,
                 Password = model.Password,
-                LoginRole = model.LoginRole,
                 Status = model.Status,
                 ProfilePicturePath = profilePicturePath,
                 ContractFilePath = contractFilePath,
@@ -107,7 +109,7 @@ namespace livedemomvc.Controllers
                 return RedirectToAction("Employee");
             }
 
-            ViewBag.UserInfo = "Welcome, Admin";
+            ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
 
             var viewModel = new EmployeeManagementViewModel
             {
@@ -118,9 +120,9 @@ namespace livedemomvc.Controllers
                 Email = employee.Email,
                 Department = employee.Department,
                 Role = employee.Role,
+                LoginRole = employee.LoginRole,
                 Username = employee.Username,
                 Password = employee.Password,
-                LoginRole = employee.LoginRole,
                 Status = employee.Status,
                 ExistingProfilePicturePath = employee.ProfilePicturePath,
                 ExistingContractFilePath = employee.ContractFilePath,
@@ -140,7 +142,7 @@ namespace livedemomvc.Controllers
 
             if (!ModelState.IsValid || model.Id == null)
             {
-                ViewBag.UserInfo = "Welcome, Admin";
+                ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
                 model.Employees = await _context.Employees.OrderBy(e => e.Id).ToListAsync();
                 ViewBag.OpenEditModal = true;
                 return View("Employee", model);
@@ -159,9 +161,9 @@ namespace livedemomvc.Controllers
             employee.Email = model.Email;
             employee.Department = model.Department;
             employee.Role = model.Role;
+            employee.LoginRole = model.LoginRole;
             employee.Username = model.Username;
             employee.Password = model.Password;
-            employee.LoginRole = model.LoginRole;
             employee.Status = model.Status;
 
             if (model.ProfilePictureFile != null)
@@ -211,7 +213,7 @@ namespace livedemomvc.Controllers
             string filterStatus = "",
             string filterAssignedTo = "")
         {
-            ViewBag.UserInfo = "Welcome, Admin";
+            ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
 
             var viewModel = new TicketManagementViewModel
             {
@@ -234,7 +236,7 @@ namespace livedemomvc.Controllers
 
             if (!ModelState.IsValid)
             {
-                ViewBag.UserInfo = "Welcome, Admin";
+                ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
                 var viewModel = await BuildTicketViewModelAsync(model);
                 ViewBag.OpenAddTicketModal = true;
                 return View("Tickets", viewModel);
@@ -271,7 +273,7 @@ namespace livedemomvc.Controllers
                 return RedirectToAction("Tickets");
             }
 
-            ViewBag.UserInfo = "Welcome, Admin";
+            ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
 
             var viewModel = new TicketManagementViewModel
             {
@@ -301,7 +303,7 @@ namespace livedemomvc.Controllers
 
             if (!ModelState.IsValid || model.Id == null)
             {
-                ViewBag.UserInfo = "Welcome, Admin";
+                ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
                 var viewModel = await BuildTicketViewModelAsync(model);
                 ViewBag.OpenEditTicketModal = true;
                 return View("Tickets", viewModel);
@@ -342,7 +344,7 @@ namespace livedemomvc.Controllers
                 return RedirectToAction("Tickets");
             }
 
-            ViewBag.UserInfo = "Welcome, Admin";
+            ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
 
             var viewModel = new TicketManagementViewModel
             {
@@ -372,7 +374,7 @@ namespace livedemomvc.Controllers
 
             if (!ModelState.IsValid || model.Id == null)
             {
-                ViewBag.UserInfo = "Welcome, Admin";
+                ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
                 var viewModel = await BuildTicketViewModelAsync(model);
                 ViewBag.OpenAssignTicketModal = true;
                 return View("Tickets", viewModel);
@@ -414,13 +416,13 @@ namespace livedemomvc.Controllers
 
         public IActionResult SystemSettings()
         {
-            ViewBag.UserInfo = "Welcome, Admin";
+            ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
             return View();
         }
 
         public IActionResult Reports()
         {
-            ViewBag.UserInfo = "Welcome, Admin";
+            ViewBag.UserInfo = $"Welcome, {User.Identity?.Name}";
             return View();
         }
 
