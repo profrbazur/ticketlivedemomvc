@@ -1,4 +1,6 @@
-﻿@{
+﻿@model livedemomvc.ViewModels.TicketManagementViewModel
+
+@{
     ViewData["Title"] = "Ticket Management";
     ViewBag.UserInfo = "Welcome, Admin";
 }
@@ -13,70 +15,202 @@
     </button>
 </div>
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body">
-        <div class="row g-3 align-items-end">
-            <div class="col-md-3">
-                <label class="form-label fw-semibold">Search Ticket</label>
-                <input type="text" class="form-control" placeholder="Search by ticket no, title, requester">
-            </div>
+        <form method="get" asp-controller="Admin" asp-action="Tickets">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Search Ticket</label>
+                    <input type="text"
+                           name="searchTerm"
+                           value="@Model.SearchTerm"
+                           class="form-control"
+                           placeholder="Search by ticket no, title, description, requester" />
+                </div>
 
-            <div class="col-md-2">
-                <label class="form-label fw-semibold">Category</label>
-                <select class="form-select">
-                    <option selected>All Categories</option>
-                    <option>Hardware</option>
-                    <option>Software</option>
-                    <option>Network</option>
-                    <option>Account Access</option>
-                    <option>Other</option>
-                </select>
-            </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">Category</label>
+                    <select name="filterCategory" class="form-select">
+                        <option value="">All Categories</option>
+                        @if (Model.FilterCategory == "Hardware")
+                        {
+                            <option value="Hardware" selected>Hardware</option>
+                        }
+                        else
+                        {
+                            <option value="Hardware">Hardware</option>
+                        }
 
-            <div class="col-md-2">
-                <label class="form-label fw-semibold">Priority</label>
-                <select class="form-select">
-                    <option selected>All Priorities</option>
-                    <option>Low</option>
-                    <option>Medium</option>
-                    <option>High</option>
-                </select>
-            </div>
+                        @if (Model.FilterCategory == "Software")
+                        {
+                            <option value="Software" selected>Software</option>
+                        }
+                        else
+                        {
+                            <option value="Software">Software</option>
+                        }
 
-            <div class="col-md-2">
-                <label class="form-label fw-semibold">Status</label>
-                <select class="form-select">
-                    <option selected>All Status</option>
-                    <option>Open</option>
-                    <option>In Progress</option>
-                    <option>Resolved</option>
-                    <option>Closed</option>
-                    <option>Cancelled</option>
-                </select>
-            </div>
+                        @if (Model.FilterCategory == "Network")
+                        {
+                            <option value="Network" selected>Network</option>
+                        }
+                        else
+                        {
+                            <option value="Network">Network</option>
+                        }
 
-            <div class="col-md-2">
-                <label class="form-label fw-semibold">Assigned To</label>
-                <select class="form-select">
-                    <option selected>All Assignees</option>
-                    <option>Unassigned</option>
-                    <option>John Doe</option>
-                    <option>Jane Smith</option>
-                    <option>Robert Wilson</option>
-                </select>
-            </div>
+                        @if (Model.FilterCategory == "Account Access")
+                        {
+                            <option value="Account Access" selected>Account Access</option>
+                        }
+                        else
+                        {
+                            <option value="Account Access">Account Access</option>
+                        }
 
-            <div class="col-md-1">
-                <button class="btn btn-outline-secondary w-100" type="button">Filter</button>
+                        @if (Model.FilterCategory == "Other")
+                        {
+                            <option value="Other" selected>Other</option>
+                        }
+                        else
+                        {
+                            <option value="Other">Other</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">Priority</label>
+                    <select name="filterPriority" class="form-select">
+                        <option value="">All Priorities</option>
+                        @if (Model.FilterPriority == "Low")
+                        {
+                            <option value="Low" selected>Low</option>
+                        }
+                        else
+                        {
+                            <option value="Low">Low</option>
+                        }
+
+                        @if (Model.FilterPriority == "Medium")
+                        {
+                            <option value="Medium" selected>Medium</option>
+                        }
+                        else
+                        {
+                            <option value="Medium">Medium</option>
+                        }
+
+                        @if (Model.FilterPriority == "High")
+                        {
+                            <option value="High" selected>High</option>
+                        }
+                        else
+                        {
+                            <option value="High">High</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">Status</label>
+                    <select name="filterStatus" class="form-select">
+                        <option value="">All Status</option>
+                        @if (Model.FilterStatus == "Open")
+                        {
+                            <option value="Open" selected>Open</option>
+                        }
+                        else
+                        {
+                            <option value="Open">Open</option>
+                        }
+
+                        @if (Model.FilterStatus == "In Progress")
+                        {
+                            <option value="In Progress" selected>In Progress</option>
+                        }
+                        else
+                        {
+                            <option value="In Progress">In Progress</option>
+                        }
+
+                        @if (Model.FilterStatus == "Resolved")
+                        {
+                            <option value="Resolved" selected>Resolved</option>
+                        }
+                        else
+                        {
+                            <option value="Resolved">Resolved</option>
+                        }
+
+                        @if (Model.FilterStatus == "Closed")
+                        {
+                            <option value="Closed" selected>Closed</option>
+                        }
+                        else
+                        {
+                            <option value="Closed">Closed</option>
+                        }
+
+                        @if (Model.FilterStatus == "Cancelled")
+                        {
+                            <option value="Cancelled" selected>Cancelled</option>
+                        }
+                        else
+                        {
+                            <option value="Cancelled">Cancelled</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">Assigned To</label>
+                    <select name="filterAssignedTo" class="form-select">
+                        <option value="">All Assignees</option>
+
+                        @if (Model.FilterAssignedTo == "Unassigned")
+                        {
+                            <option value="Unassigned" selected>Unassigned</option>
+                        }
+                        else
+                        {
+                            <option value="Unassigned">Unassigned</option>
+                        }
+
+                        @foreach (var employee in Model.EmployeeOptions)
+                        {
+                            if (Model.FilterAssignedTo == employee.FullName)
+                            {
+                                <option value="@employee.FullName" selected>@employee.FullName</option>
+                            }
+                            else
+                            {
+                                <option value="@employee.FullName">@employee.FullName</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-1 d-grid">
+                    <button type="submit" class="btn btn-outline-secondary">Filter</button>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 </div>
 
 <div class="card shadow-sm border-0">
     <div class="card-header bg-white d-flex justify-content-between align-items-center">
         <h5 class="mb-0 fw-bold">Ticket List</h5>
-        <span class="text-muted small">Showing 5 ticket(s)</span>
+        <span class="text-muted small">Showing @Model.Tickets.Count ticket(s)</span>
     </div>
 
     <div class="table-responsive">
@@ -96,90 +230,93 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>TKT-1001</td>
-                    <td>Cannot connect to Wi-Fi</td>
-                    <td>Network</td>
-                    <td><span class="badge bg-danger">High</span></td>
-                    <td>Ryan Azur</td>
-                    <td>John Doe</td>
-                    <td><span class="badge bg-primary">Open</span></td>
-                    <td>2026-04-22</td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning me-1" data-bs-toggle="modal" data-bs-target="#editTicketModal">Edit</button>
-                        <button class="btn btn-sm btn-outline-info me-1" data-bs-toggle="modal" data-bs-target="#assignTicketModal">Assign</button>
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
-                    </td>
-                </tr>
+                @if (Model.Tickets.Any())
+                {
+                    int rowNumber = 1;
+                    foreach (var ticket in Model.Tickets)
+                    {
+                        <tr>
+                            <td>@rowNumber</td>
+                            <td>@ticket.TicketNumber</td>
+                            <td>@ticket.Title</td>
+                            <td>@ticket.Category</td>
+                            <td>
+                                @if (ticket.Priority == "High")
+                                {
+                                    <span class="badge bg-danger">@ticket.Priority</span>
+                                }
+                                else if (ticket.Priority == "Medium")
+                                {
+                                    <span class="badge bg-warning text-dark">@ticket.Priority</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@ticket.Priority</span>
+                                }
+                            </td>
+                            <td>@ticket.RequestedBy</td>
+                            <td>@ticket.AssignedTo</td>
+                            <td>
+                                @if (ticket.Status == "Open")
+                                {
+                                    <span class="badge bg-primary">@ticket.Status</span>
+                                }
+                                else if (ticket.Status == "In Progress")
+                                {
+                                    <span class="badge bg-info text-dark">@ticket.Status</span>
+                                }
+                                else if (ticket.Status == "Resolved")
+                                {
+                                    <span class="badge bg-success">@ticket.Status</span>
+                                }
+                                else if (ticket.Status == "Closed")
+                                {
+                                    <span class="badge bg-dark">@ticket.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">@ticket.Status</span>
+                                }
+                            </td>
+                            <td>@ticket.DateCreated.ToString("yyyy-MM-dd")</td>
+                            <td class="text-center">
+                                <a asp-controller="Admin"
+                                   asp-action="EditTicket"
+                                   asp-route-id="@ticket.Id"
+                                   class="btn btn-sm btn-outline-warning me-1">
+                                    Edit
+                                </a>
 
-                <tr>
-                    <td>2</td>
-                    <td>TKT-1002</td>
-                    <td>Email password reset request</td>
-                    <td>Account Access</td>
-                    <td><span class="badge bg-warning text-dark">Medium</span></td>
-                    <td>Maria Santos</td>
-                    <td>Jane Smith</td>
-                    <td><span class="badge bg-info text-dark">In Progress</span></td>
-                    <td>2026-04-22</td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning me-1" data-bs-toggle="modal" data-bs-target="#editTicketModal">Edit</button>
-                        <button class="btn btn-sm btn-outline-info me-1" data-bs-toggle="modal" data-bs-target="#assignTicketModal">Assign</button>
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
-                    </td>
-                </tr>
+                                <a asp-controller="Admin"
+                                   asp-action="AssignTicket"
+                                   asp-route-id="@ticket.Id"
+                                   class="btn btn-sm btn-outline-info me-1">
+                                    Assign
+                                </a>
 
-                <tr>
-                    <td>3</td>
-                    <td>TKT-1003</td>
-                    <td>Printer not working</td>
-                    <td>Hardware</td>
-                    <td><span class="badge bg-warning text-dark">Medium</span></td>
-                    <td>John Cruz</td>
-                    <td>Robert Wilson</td>
-                    <td><span class="badge bg-success">Resolved</span></td>
-                    <td>2026-04-21</td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning me-1" data-bs-toggle="modal" data-bs-target="#editTicketModal">Edit</button>
-                        <button class="btn btn-sm btn-outline-info me-1" data-bs-toggle="modal" data-bs-target="#assignTicketModal">Assign</button>
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>4</td>
-                    <td>TKT-1004</td>
-                    <td>Install MS Office</td>
-                    <td>Software</td>
-                    <td><span class="badge bg-secondary">Low</span></td>
-                    <td>Anne Reyes</td>
-                    <td>Unassigned</td>
-                    <td><span class="badge bg-primary">Open</span></td>
-                    <td>2026-04-21</td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning me-1" data-bs-toggle="modal" data-bs-target="#editTicketModal">Edit</button>
-                        <button class="btn btn-sm btn-outline-info me-1" data-bs-toggle="modal" data-bs-target="#assignTicketModal">Assign</button>
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>5</td>
-                    <td>TKT-1005</td>
-                    <td>VPN access issue</td>
-                    <td>Network</td>
-                    <td><span class="badge bg-danger">High</span></td>
-                    <td>Kevin Lim</td>
-                    <td>John Doe</td>
-                    <td><span class="badge bg-dark">Closed</span></td>
-                    <td>2026-04-20</td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-warning me-1" data-bs-toggle="modal" data-bs-target="#editTicketModal">Edit</button>
-                        <button class="btn btn-sm btn-outline-info me-1" data-bs-toggle="modal" data-bs-target="#assignTicketModal">Assign</button>
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
-                    </td>
-                </tr>
+                                <form asp-controller="Admin"
+                                      asp-action="DeleteTicket"
+                                      asp-route-id="@ticket.Id"
+                                      method="post"
+                                      class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Are you sure you want to delete this ticket?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        rowNumber++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="10" class="text-center py-4 text-muted">No tickets found.</td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
@@ -188,87 +325,107 @@
 <div class="modal fade" id="addTicketModal" tabindex="-1" aria-labelledby="addTicketModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form>
+            <form asp-controller="Admin" asp-action="CreateTicket" method="post">
+                @Html.AntiForgeryToken()
+
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="addTicketModalLabel">Add New Ticket</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
 
                 <div class="modal-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Ticket Number</label>
-                            <input type="text" class="form-control" placeholder="Auto-generate later or enter manually">
+                            <label asp-for="TicketNumber" class="form-label"></label>
+                            <input asp-for="TicketNumber" class="form-control" placeholder="Enter ticket number" />
+                            <span asp-validation-for="TicketNumber" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Requested By</label>
-                            <input type="text" class="form-control" placeholder="Enter requester name">
+                            <label asp-for="RequestedBy" class="form-label"></label>
+                            <select asp-for="RequestedBy" class="form-select">
+                                <option value="">Select employee</option>
+                                @foreach (var employee in Model.EmployeeOptions)
+                                {
+                                    <option value="@employee.FullName">@employee.FullName</option>
+                                }
+                            </select>
+                            <span asp-validation-for="RequestedBy" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-12">
-                            <label class="form-label">Title</label>
-                            <input type="text" class="form-control" placeholder="Enter ticket title">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter ticket title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-12">
-                            <label class="form-label">Description</label>
-                            <textarea class="form-control" rows="4" placeholder="Enter ticket description"></textarea>
+                            <label asp-for="Description" class="form-label"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter ticket description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">Category</label>
-                            <select class="form-select">
-                                <option selected disabled>Select category</option>
+                            <label asp-for="Category" class="form-label"></label>
+                            <select asp-for="Category" class="form-select">
+                                <option value="">Select category</option>
                                 <option>Hardware</option>
                                 <option>Software</option>
                                 <option>Network</option>
                                 <option>Account Access</option>
                                 <option>Other</option>
                             </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">Priority</label>
-                            <select class="form-select">
-                                <option selected disabled>Select priority</option>
+                            <label asp-for="Priority" class="form-label"></label>
+                            <select asp-for="Priority" class="form-select">
+                                <option value="">Select priority</option>
                                 <option>Low</option>
                                 <option>Medium</option>
                                 <option>High</option>
                             </select>
+                            <span asp-validation-for="Priority" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">Status</label>
-                            <select class="form-select">
-                                <option selected>Open</option>
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select">
+                                <option>Open</option>
                                 <option>In Progress</option>
                                 <option>Resolved</option>
                                 <option>Closed</option>
                                 <option>Cancelled</option>
                             </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Assigned To</label>
-                            <select class="form-select">
-                                <option selected>Unassigned</option>
-                                <option>John Doe</option>
-                                <option>Jane Smith</option>
-                                <option>Robert Wilson</option>
+                            <label asp-for="AssignedTo" class="form-label"></label>
+                            <select asp-for="AssignedTo" class="form-select">
+                                <option value="Unassigned">Unassigned</option>
+                                @foreach (var employee in Model.EmployeeOptions)
+                                {
+                                    <option value="@employee.FullName">@employee.FullName</option>
+                                }
                             </select>
+                            <span asp-validation-for="AssignedTo" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Date Created</label>
-                            <input type="date" class="form-control" value="2026-04-22">
+                            <label asp-for="DateCreated" class="form-label"></label>
+                            <input asp-for="DateCreated" type="date" class="form-control" />
+                            <span asp-validation-for="DateCreated" class="text-danger"></span>
                         </div>
                     </div>
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary">Save Ticket</button>
+                    <button type="submit" class="btn btn-primary">Save Ticket</button>
                 </div>
             </form>
         </div>
@@ -278,85 +435,108 @@
 <div class="modal fade" id="editTicketModal" tabindex="-1" aria-labelledby="editTicketModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form>
+            <form asp-controller="Admin" asp-action="UpdateTicket" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="editTicketModalLabel">Edit Ticket</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
 
                 <div class="modal-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Ticket Number</label>
-                            <input type="text" class="form-control" value="TKT-1001">
+                            <label asp-for="TicketNumber" class="form-label"></label>
+                            <input asp-for="TicketNumber" class="form-control" />
+                            <span asp-validation-for="TicketNumber" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Requested By</label>
-                            <input type="text" class="form-control" value="Ryan Azur">
+                            <label asp-for="RequestedBy" class="form-label"></label>
+                            <select asp-for="RequestedBy" class="form-select">
+                                <option value="">Select employee</option>
+                                @foreach (var employee in Model.EmployeeOptions)
+                                {
+                                    <option value="@employee.FullName">@employee.FullName</option>
+                                }
+                            </select>
+                            <span asp-validation-for="RequestedBy" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-12">
-                            <label class="form-label">Title</label>
-                            <input type="text" class="form-control" value="Cannot connect to Wi-Fi">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-12">
-                            <label class="form-label">Description</label>
-                            <textarea class="form-control" rows="4">Wi-Fi connection is not working in the training room.</textarea>
+                            <label asp-for="Description" class="form-label"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">Category</label>
-                            <select class="form-select">
+                            <label asp-for="Category" class="form-label"></label>
+                            <select asp-for="Category" class="form-select">
+                                <option value="">Select category</option>
                                 <option>Hardware</option>
                                 <option>Software</option>
-                                <option selected>Network</option>
+                                <option>Network</option>
                                 <option>Account Access</option>
                                 <option>Other</option>
                             </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">Priority</label>
-                            <select class="form-select">
+                            <label asp-for="Priority" class="form-label"></label>
+                            <select asp-for="Priority" class="form-select">
+                                <option value="">Select priority</option>
                                 <option>Low</option>
                                 <option>Medium</option>
-                                <option selected>High</option>
+                                <option>High</option>
                             </select>
+                            <span asp-validation-for="Priority" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">Status</label>
-                            <select class="form-select">
-                                <option selected>Open</option>
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select">
+                                <option>Open</option>
                                 <option>In Progress</option>
                                 <option>Resolved</option>
                                 <option>Closed</option>
                                 <option>Cancelled</option>
                             </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Assigned To</label>
-                            <select class="form-select">
-                                <option>Unassigned</option>
-                                <option selected>John Doe</option>
-                                <option>Jane Smith</option>
-                                <option>Robert Wilson</option>
+                            <label asp-for="AssignedTo" class="form-label"></label>
+                            <select asp-for="AssignedTo" class="form-select">
+                                <option value="Unassigned">Unassigned</option>
+                                @foreach (var employee in Model.EmployeeOptions)
+                                {
+                                    <option value="@employee.FullName">@employee.FullName</option>
+                                }
                             </select>
+                            <span asp-validation-for="AssignedTo" class="text-danger"></span>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Date Created</label>
-                            <input type="date" class="form-control" value="2026-04-22">
+                            <label asp-for="DateCreated" class="form-label"></label>
+                            <input asp-for="DateCreated" type="date" class="form-control" />
+                            <span asp-validation-for="DateCreated" class="text-danger"></span>
                         </div>
                     </div>
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary">Update Ticket</button>
+                    <button type="submit" class="btn btn-primary">Update Ticket</button>
                 </div>
             </form>
         </div>
@@ -366,7 +546,10 @@
 <div class="modal fade" id="assignTicketModal" tabindex="-1" aria-labelledby="assignTicketModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form>
+            <form asp-controller="Admin" asp-action="SaveAssignedTicket" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="assignTicketModalLabel">Assign Ticket</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -374,39 +557,72 @@
 
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Ticket Number</label>
-                        <input type="text" class="form-control" value="TKT-1001" readonly>
+                        <label asp-for="TicketNumber" class="form-label"></label>
+                        <input asp-for="TicketNumber" class="form-control" readonly />
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Assign To</label>
-                        <select class="form-select">
-                            <option selected disabled>Select employee</option>
-                            <option>John Doe</option>
-                            <option>Jane Smith</option>
-                            <option>Robert Wilson</option>
+                        <label asp-for="AssignedTo" class="form-label"></label>
+                        <select asp-for="AssignedTo" class="form-select">
+                            <option value="Unassigned">Unassigned</option>
+                            @foreach (var employee in Model.EmployeeOptions)
+                            {
+                                <option value="@employee.FullName">@employee.FullName</option>
+                            }
                         </select>
+                        <span asp-validation-for="AssignedTo" class="text-danger"></span>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Status After Assignment</label>
-                        <select class="form-select">
+                        <label asp-for="Status" class="form-label"></label>
+                        <select asp-for="Status" class="form-select">
                             <option>Open</option>
-                            <option selected>In Progress</option>
+                            <option>In Progress</option>
+                            <option>Resolved</option>
+                            <option>Closed</option>
+                            <option>Cancelled</option>
                         </select>
+                        <span asp-validation-for="Status" class="text-danger"></span>
                     </div>
 
                     <div class="mb-0">
-                        <label class="form-label">Remarks</label>
-                        <textarea class="form-control" rows="3" placeholder="Optional remarks"></textarea>
+                        <label asp-for="RequestedBy" class="form-label"></label>
+                        <input asp-for="RequestedBy" class="form-control" readonly />
                     </div>
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary">Assign Ticket</button>
+                    <button type="submit" class="btn btn-primary">Assign Ticket</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        window.addEventListener('load', function () {
+            var shouldOpenAddTicketModal = '@(ViewBag.OpenAddTicketModal ?? false)'.toLowerCase();
+            var shouldOpenEditTicketModal = '@(ViewBag.OpenEditTicketModal ?? false)'.toLowerCase();
+            var shouldOpenAssignTicketModal = '@(ViewBag.OpenAssignTicketModal ?? false)'.toLowerCase();
+
+            if (shouldOpenAddTicketModal === 'true') {
+                var addTicketModal = new bootstrap.Modal(document.getElementById('addTicketModal'));
+                addTicketModal.show();
+            }
+
+            if (shouldOpenEditTicketModal === 'true') {
+                var editTicketModal = new bootstrap.Modal(document.getElementById('editTicketModal'));
+                editTicketModal.show();
+            }
+
+            if (shouldOpenAssignTicketModal === 'true') {
+                var assignTicketModal = new bootstrap.Modal(document.getElementById('assignTicketModal'));
+                assignTicketModal.show();
+            }
+        });
+    </script>
+}

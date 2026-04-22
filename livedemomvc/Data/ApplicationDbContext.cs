@@ -10,5 +10,6 @@ namespace livedemomvc.Data
         }
 
         public DbSet<Employee> Employees { get; set; }
+        public DbSet<Ticket> Tickets { get; set; }
     }
 }
