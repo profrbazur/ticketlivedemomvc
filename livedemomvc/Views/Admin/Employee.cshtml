@@ -237,6 +237,25 @@
                         </div>
 
                         <div class="col-md-6">
+                            <label class="form-label">Login Role</label>
+                            <select asp-for="LoginRole" class="form-select">
+                                <option>Admin</option>
+                                <option>Manager</option>
+                                <option>Employee</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Username</label>
+                            <input asp-for="Username" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Password</label>
+                            <input asp-for="Password" type="password" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
                             <label asp-for="Status" class="form-label"></label>
                             <select asp-for="Status" class="form-select">
                                 <option>Active</option>
@@ -335,6 +354,25 @@
                                 <option>Accountant</option>
                             </select>
                             <span asp-validation-for="Role" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Login Role</label>
+                            <select asp-for="LoginRole" class="form-select">
+                                <option>Admin</option>
+                                <option>Manager</option>
+                                <option>Employee</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Username</label>
+                            <input asp-for="Username" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Password</label>
+                            <input asp-for="Password" type="password" class="form-control" />
                         </div>
 
                         <div class="col-md-6">

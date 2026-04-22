@@ -81,6 +81,9 @@ namespace livedemomvc.Controllers
                 Email = model.Email,
                 Department = model.Department,
                 Role = model.Role,
+                Username = model.Username,
+                Password = model.Password,
+                LoginRole = model.LoginRole,
                 Status = model.Status,
                 ProfilePicturePath = profilePicturePath,
                 ContractFilePath = contractFilePath,
@@ -115,6 +118,9 @@ namespace livedemomvc.Controllers
                 Email = employee.Email,
                 Department = employee.Department,
                 Role = employee.Role,
+                Username = employee.Username,
+                Password = employee.Password,
+                LoginRole = employee.LoginRole,
                 Status = employee.Status,
                 ExistingProfilePicturePath = employee.ProfilePicturePath,
                 ExistingContractFilePath = employee.ContractFilePath,
@@ -153,6 +159,9 @@ namespace livedemomvc.Controllers
             employee.Email = model.Email;
             employee.Department = model.Department;
             employee.Role = model.Role;
+            employee.Username = model.Username;
+            employee.Password = model.Password;
+            employee.LoginRole = model.LoginRole;
             employee.Status = model.Status;
 
             if (model.ProfilePictureFile != null)

@@ -7,41 +7,41 @@ namespace livedemomvc.Models
         public int Id { get; set; }
 
         [Required]
-        [StringLength(20)]
         public string EmployeeCode { get; set; } = string.Empty;
 
         [Required]
-        [StringLength(100)]
         public string FirstName { get; set; } = string.Empty;
 
         [Required]
-        [StringLength(100)]
         public string LastName { get; set; } = string.Empty;
 
         [Required]
-        [EmailAddress]
-        [StringLength(150)]
         public string Email { get; set; } = string.Empty;
 
         [Required]
-        [StringLength(100)]
         public string Department { get; set; } = string.Empty;
 
+        // Job Role (Business role)
         [Required]
-        [StringLength(100)]
         public string Role { get; set; } = string.Empty;
 
+        // NEW: Login Role (System role)
         [Required]
-        [StringLength(50)]
+        public string LoginRole { get; set; } = "Employee";
+
+        // NEW: Username
+        [Required]
+        public string Username { get; set; } = string.Empty;
+
+        // NEW: Password (plain text for demo only)
+        [Required]
+        public string Password { get; set; } = string.Empty;
+
+        [Required]
         public string Status { get; set; } = "Active";
 
-        [StringLength(255)]
         public string? ProfilePicturePath { get; set; }
-
-        [StringLength(255)]
         public string? ContractFilePath { get; set; }
-
-        [StringLength(255)]
         public string? ContractOriginalFileName { get; set; }
 
         public string FullName => $"{FirstName} {LastName}";
