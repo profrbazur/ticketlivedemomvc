@@ -9,10 +9,15 @@ namespace livedemomvc.Controllers
     public class AdminController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _environment;
 
-        public AdminController(ApplicationDbContext context)
+        private readonly string[] _allowedImageExtensions = { ".jpg", ".jpeg", ".png" };
+        private readonly string[] _allowedContractExtensions = { ".pdf", ".doc", ".docx" };
+
+        public AdminController(ApplicationDbContext context, IWebHostEnvironment environment)
         {
             _context = context;
+            _environment = environment;
         }
 
         public IActionResult Dashboard()
@@ -40,6 +45,8 @@ namespace livedemomvc.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateEmployee(EmployeeManagementViewModel model)
         {
+            ValidateEmployeeFiles(model);
+
             if (!ModelState.IsValid)
             {
                 ViewBag.UserInfo = "Welcome, Admin";
@@ -51,6 +58,21 @@ namespace livedemomvc.Controllers
                 return View("Employee", model);
             }
 
+            string? profilePicturePath = null;
+            string? contractFilePath = null;
+            string? contractOriginalFileName = null;
+
+            if (model.ProfilePictureFile != null)
+            {
+                profilePicturePath = await SaveFileAsync(model.ProfilePictureFile, "uploads/employees/photos");
+            }
+
+            if (model.ContractFile != null)
+            {
+                contractFilePath = await SaveFileAsync(model.ContractFile, "uploads/employees/contracts");
+                contractOriginalFileName = model.ContractFile.FileName;
+            }
+
             var employee = new Employee
             {
                 EmployeeCode = model.EmployeeCode,
@@ -59,7 +81,10 @@ namespace livedemomvc.Controllers
                 Email = model.Email,
                 Department = model.Department,
                 Role = model.Role,
-                Status = model.Status
+                Status = model.Status,
+                ProfilePicturePath = profilePicturePath,
+                ContractFilePath = contractFilePath,
+                ContractOriginalFileName = contractOriginalFileName
             };
 
             _context.Employees.Add(employee);
@@ -91,6 +116,9 @@ namespace livedemomvc.Controllers
                 Department = employee.Department,
                 Role = employee.Role,
                 Status = employee.Status,
+                ExistingProfilePicturePath = employee.ProfilePicturePath,
+                ExistingContractFilePath = employee.ContractFilePath,
+                ExistingContractOriginalFileName = employee.ContractOriginalFileName,
                 Employees = await _context.Employees.OrderBy(e => e.Id).ToListAsync()
             };
 
@@ -102,6 +130,8 @@ namespace livedemomvc.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateEmployee(EmployeeManagementViewModel model)
         {
+            ValidateEmployeeFiles(model);
+
             if (!ModelState.IsValid || model.Id == null)
             {
                 ViewBag.UserInfo = "Welcome, Admin";
@@ -125,6 +155,19 @@ namespace livedemomvc.Controllers
             employee.Role = model.Role;
             employee.Status = model.Status;
 
+            if (model.ProfilePictureFile != null)
+            {
+                DeletePhysicalFile(employee.ProfilePicturePath);
+                employee.ProfilePicturePath = await SaveFileAsync(model.ProfilePictureFile, "uploads/employees/photos");
+            }
+
+            if (model.ContractFile != null)
+            {
+                DeletePhysicalFile(employee.ContractFilePath);
+                employee.ContractFilePath = await SaveFileAsync(model.ContractFile, "uploads/employees/contracts");
+                employee.ContractOriginalFileName = model.ContractFile.FileName;
+            }
+
             _context.Employees.Update(employee);
             await _context.SaveChangesAsync();
 
@@ -140,6 +183,9 @@ namespace livedemomvc.Controllers
 
             if (employee != null)
             {
+                DeletePhysicalFile(employee.ProfilePicturePath);
+                DeletePhysicalFile(employee.ContractFilePath);
+
                 _context.Employees.Remove(employee);
                 await _context.SaveChangesAsync();
                 TempData["SuccessMessage"] = "Employee deleted successfully.";
@@ -367,6 +413,66 @@ namespace livedemomvc.Controllers
         {
             ViewBag.UserInfo = "Welcome, Admin";
             return View();
+        }
+
+        private void ValidateEmployeeFiles(EmployeeManagementViewModel model)
+        {
+            if (model.ProfilePictureFile != null)
+            {
+                var profileExtension = Path.GetExtension(model.ProfilePictureFile.FileName).ToLowerInvariant();
+
+                if (!_allowedImageExtensions.Contains(profileExtension))
+                {
+                    ModelState.AddModelError(nameof(model.ProfilePictureFile), "Profile picture must be JPG, JPEG, or PNG only.");
+                }
+            }
+
+            if (model.ContractFile != null)
+            {
+                var contractExtension = Path.GetExtension(model.ContractFile.FileName).ToLowerInvariant();
+
+                if (!_allowedContractExtensions.Contains(contractExtension))
+                {
+                    ModelState.AddModelError(nameof(model.ContractFile), "Contract file must be PDF, DOC, or DOCX only.");
+                }
+            }
+        }
+
+        private async Task<string> SaveFileAsync(IFormFile file, string folderPath)
+        {
+            var uploadsRootFolder = Path.Combine(_environment.WebRootPath, folderPath);
+
+            if (!Directory.Exists(uploadsRootFolder))
+            {
+                Directory.CreateDirectory(uploadsRootFolder);
+            }
+
+            var extension = Path.GetExtension(file.FileName);
+            var uniqueFileName = $"{Guid.NewGuid()}{extension}";
+            var fullFilePath = Path.Combine(uploadsRootFolder, uniqueFileName);
+
+            using (var stream = new FileStream(fullFilePath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            return "/" + folderPath.Replace("\\", "/") + "/" + uniqueFileName;
+        }
+
+        private void DeletePhysicalFile(string? relativePath)
+        {
+            if (string.IsNullOrWhiteSpace(relativePath))
+            {
+                return;
+            }
+
+            var trimmedPath = relativePath.TrimStart('/');
+            var fullPath = Path.Combine(_environment.WebRootPath, trimmedPath.Replace("/", Path.DirectorySeparatorChar.ToString()));
+
+            if (System.IO.File.Exists(fullPath))
+            {
+                System.IO.File.Delete(fullPath);
+            }
         }
 
         private async Task<TicketManagementViewModel> BuildTicketViewModelAsync(TicketManagementViewModel? model = null)

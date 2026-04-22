@@ -8,7 +8,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h2 class="fw-bold mb-1">Employee Management</h2>
-        <p class="text-muted mb-0">Manage employee records, departments, and account status.</p>
+        <p class="text-muted mb-0">Manage employee records, departments, account status, and employee files.</p>
     </div>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
         + Add Employee
@@ -70,12 +70,14 @@
             <thead class="table-light">
                 <tr>
                     <th>#</th>
+                    <th>Photo</th>
                     <th>Employee Code</th>
                     <th>Full Name</th>
                     <th>Email</th>
                     <th>Department</th>
                     <th>Role</th>
                     <th>Status</th>
+                    <th>Contract</th>
                     <th class="text-center">Actions</th>
                 </tr>
             </thead>
@@ -87,6 +89,18 @@
                     {
                         <tr>
                             <td>@rowNumber</td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(employee.ProfilePicturePath))
+                                {
+                                    <img src="@employee.ProfilePicturePath"
+                                         alt="Profile Picture"
+                                         style="width: 45px; height: 45px; object-fit: cover; border-radius: 50%; border: 1px solid #dee2e6;" />
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">No Photo</span>
+                                }
+                            </td>
                             <td>@employee.EmployeeCode</td>
                             <td>@employee.FullName</td>
                             <td>@employee.Email</td>
@@ -104,6 +118,21 @@
                                 else
                                 {
                                     <span class="badge bg-danger">@employee.Status</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(employee.ContractFilePath))
+                                {
+                                    <a href="@employee.ContractFilePath" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        View File
+                                    </a>
+                                    <div class="small text-muted mt-1">
+                                        @(employee.ContractOriginalFileName ?? "Contract File")
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">No Contract</span>
                                 }
                             </td>
                             <td class="text-center">
@@ -134,7 +163,7 @@
                 else
                 {
                     <tr>
-                        <td colspan="8" class="text-center py-4 text-muted">No employees found.</td>
+                        <td colspan="10" class="text-center py-4 text-muted">No employees found.</td>
                     </tr>
                 }
             </tbody>
@@ -145,7 +174,7 @@
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form asp-controller="Admin" asp-action="CreateEmployee" method="post">
+            <form asp-controller="Admin" asp-action="CreateEmployee" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
 
                 <div class="modal-header">
@@ -216,6 +245,20 @@
                             </select>
                             <span asp-validation-for="Status" class="text-danger"></span>
                         </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="ProfilePictureFile" class="form-label"></label>
+                            <input asp-for="ProfilePictureFile" type="file" class="form-control" accept=".jpg,.jpeg,.png" />
+                            <span asp-validation-for="ProfilePictureFile" class="text-danger"></span>
+                            <small class="text-muted">Optional. Allowed: JPG, JPEG, PNG</small>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="ContractFile" class="form-label"></label>
+                            <input asp-for="ContractFile" type="file" class="form-control" accept=".pdf,.doc,.docx" />
+                            <span asp-validation-for="ContractFile" class="text-danger"></span>
+                            <small class="text-muted">Optional. Allowed: PDF, DOC, DOCX</small>
+                        </div>
                     </div>
                 </div>
 
@@ -231,7 +274,7 @@
 <div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="editEmployeeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form asp-controller="Admin" asp-action="UpdateEmployee" method="post">
+            <form asp-controller="Admin" asp-action="UpdateEmployee" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
                 <input asp-for="Id" type="hidden" />
 
@@ -302,6 +345,43 @@
                                 <option>On Leave</option>
                             </select>
                             <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="ProfilePictureFile" class="form-label"></label>
+                            <input asp-for="ProfilePictureFile" type="file" class="form-control" accept=".jpg,.jpeg,.png" />
+                            <span asp-validation-for="ProfilePictureFile" class="text-danger"></span>
+                            <small class="text-muted">Optional. Allowed: JPG, JPEG, PNG</small>
+
+                            @if (!string.IsNullOrWhiteSpace(Model.ExistingProfilePicturePath))
+                            {
+                                <div class="mt-2">
+                                    <div class="small text-muted mb-1">Current Photo:</div>
+                                    <img src="@Model.ExistingProfilePicturePath"
+                                         alt="Current Profile Picture"
+                                         style="width: 70px; height: 70px; object-fit: cover; border-radius: 50%; border: 1px solid #dee2e6;" />
+                                </div>
+                            }
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="ContractFile" class="form-label"></label>
+                            <input asp-for="ContractFile" type="file" class="form-control" accept=".pdf,.doc,.docx" />
+                            <span asp-validation-for="ContractFile" class="text-danger"></span>
+                            <small class="text-muted">Optional. Allowed: PDF, DOC, DOCX</small>
+
+                            @if (!string.IsNullOrWhiteSpace(Model.ExistingContractFilePath))
+                            {
+                                <div class="mt-2">
+                                    <div class="small text-muted mb-1">Current Contract:</div>
+                                    <a href="@Model.ExistingContractFilePath" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        View Current Contract
+                                    </a>
+                                    <div class="small text-muted mt-1">
+                                        @(Model.ExistingContractOriginalFileName ?? "Contract File")
+                                    </div>
+                                </div>
+                            }
                         </div>
                     </div>
                 </div>

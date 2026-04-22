@@ -35,6 +35,15 @@ namespace livedemomvc.Models
         [StringLength(50)]
         public string Status { get; set; } = "Active";
 
+        [StringLength(255)]
+        public string? ProfilePicturePath { get; set; }
+
+        [StringLength(255)]
+        public string? ContractFilePath { get; set; }
+
+        [StringLength(255)]
+        public string? ContractOriginalFileName { get; set; }
+
         public string FullName => $"{FirstName} {LastName}";
     }
 }

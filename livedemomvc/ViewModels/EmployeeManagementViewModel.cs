@@ -1,4 +1,5 @@
 ﻿using livedemomvc.Models;
+using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
 namespace livedemomvc.ViewModels
@@ -33,5 +34,15 @@ namespace livedemomvc.ViewModels
 
         [Required]
         public string Status { get; set; } = "Active";
+
+        [Display(Name = "Profile Picture")]
+        public IFormFile? ProfilePictureFile { get; set; }
+
+        [Display(Name = "Letter of Appointment / Contract")]
+        public IFormFile? ContractFile { get; set; }
+
+        public string? ExistingProfilePicturePath { get; set; }
+        public string? ExistingContractFilePath { get; set; }
+        public string? ExistingContractOriginalFileName { get; set; }
     }
 }
