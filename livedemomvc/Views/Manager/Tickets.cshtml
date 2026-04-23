@@ -1,0 +1,136 @@
+﻿@model livedemomvc.ViewModels.TicketManagementViewModel
+
+@{
+    ViewData["Title"] = "Manager Tickets";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Ticket Monitoring</h2>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">All Tickets</h5>
+        <span class="text-muted small">@Model.Tickets.Count ticket(s)</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Ticket No.</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Tickets.Any())
+                {
+                    int i = 1;
+                    foreach (var t in Model.Tickets)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@t.TicketNumber</td>
+                            <td>@t.Title</td>
+                            <td>@t.Category</td>
+                            <td>@t.Priority</td>
+                            <td>@t.Status</td>
+                            <td>@t.AssignedTo</td>
+                            <td class="text-center">
+                                <a asp-action="AssignTicket"
+                                   asp-route-id="@t.Id"
+                                   class="btn btn-sm btn-primary">
+                                    Assign
+                                </a>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">No tickets found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (ViewBag.OpenAssignModal == true)
+{
+    <div class="modal fade show d-block" id="assignTicketModal" tabindex="-1" aria-modal="true" role="dialog" style="background: rgba(0,0,0,0.4);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form asp-action="SaveAssignedTicket" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <input asp-for="Id" type="hidden" />
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Assign Ticket</h5>
+                    </div>
+
+                    <div class="modal-body">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="AssignedTo" class="form-label">Assign To</label>
+                            <select asp-for="AssignedTo" class="form-select">
+                                <option value="Unassigned">Unassigned</option>
+                                @foreach (var emp in Model.EmployeeOptions)
+                                {
+                                    <option value="@emp.FullName">@emp.FullName</option>
+                                }
+                            </select>
+                            <span asp-validation-for="AssignedTo" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Status" class="form-label">Status</label>
+                            <select asp-for="Status" class="form-select">
+                                <option value="Open">Open</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <a asp-action="Tickets" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

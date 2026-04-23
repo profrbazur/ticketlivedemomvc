@@ -1,0 +1,134 @@
+﻿@model livedemomvc.ViewModels.TicketManagementViewModel
+
+@{
+    ViewData["Title"] = "My Tickets";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">My Tickets</h2>
+        <p class="text-muted">Manage your personal tickets</p>
+    </div>
+
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
+        + Create Ticket
+    </button>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<!-- FILTER -->
+<div class="card mb-3 p-3">
+    <form method="get">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input type="text" name="searchTerm" value="@Model.SearchTerm"
+                       class="form-control" placeholder="Search..." />
+            </div>
+
+            <div class="col-md-3">
+                <select name="filterStatus" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select name="filterAssignedTo" class="form-select">
+                    <option value="">All Assigned</option>
+                    <option value="Unassigned">Unassigned</option>
+
+                    @foreach (var emp in Model.EmployeeOptions)
+                    {
+                        <option value="@emp.FullName">@emp.FullName</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-dark w-100">Filter</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- TABLE -->
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Ticket No</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Assigned To</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int i = 1;
+        }
+
+        @foreach (var t in Model.Tickets)
+        {
+            <tr>
+                <td>@i</td>
+                <td>@t.TicketNumber</td>
+                <td>@t.Title</td>
+                <td>@t.Status</td>
+                <td>@t.AssignedTo</td>
+            </tr>
+            i++;
+        }
+    </tbody>
+</table>
+
+<!-- CREATE MODAL -->
+<div class="modal fade" id="createModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form asp-action="CreateMyTicket" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header">
+                    <h5>Create Ticket</h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <input asp-for="Title" class="form-control mb-2" placeholder="Title" />
+                    <textarea asp-for="Description" class="form-control mb-2" placeholder="Description"></textarea>
+
+                    <select asp-for="Category" class="form-control mb-2">
+                        <option>Hardware</option>
+                        <option>Software</option>
+                        <option>Network</option>
+                        <option>Account Access</option>
+                        <option>Others</option>
+                    </select>
+
+                    <select asp-for="Priority" class="form-control">
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Critical</option>
+                    </select>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-success">Save</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

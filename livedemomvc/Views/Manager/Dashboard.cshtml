@@ -1,10 +1,227 @@
-﻿@{
+﻿@using livedemomvc.Models
+
+@{
     ViewData["Title"] = "Manager Dashboard";
-    ViewBag.UserInfo = "Welcome, Manager";
+
+    var recentTeamTickets = ViewBag.RecentTeamTickets as List<Ticket> ?? new List<Ticket>();
+    var recentMyTickets = ViewBag.RecentMyTickets as List<Ticket> ?? new List<Ticket>();
 }
 
-<h2 class="fw-bold mb-4">Manager Dashboard</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Manager Dashboard</h2>
+        <p class="text-muted mb-0">Monitor team tickets and your own personal ticket activity.</p>
+    </div>
+</div>
 
-<div class="card p-3 shadow-sm">
-    <p>This is the manager dashboard.</p>
+<!-- MANAGER / OPERATIONS SECTION -->
+<div class="mb-4">
+    <h4 class="fw-bold mb-3">Operations Overview</h4>
+
+    <div class="row g-3">
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">All Tickets</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.TeamTotalTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Open</p>
+                    <h3 class="fw-bold text-primary mb-0">@ViewBag.TeamOpenTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">In Progress</p>
+                    <h3 class="fw-bold text-warning mb-0">@ViewBag.TeamInProgressTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Resolved</p>
+                    <h3 class="fw-bold text-success mb-0">@ViewBag.TeamResolvedTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Unassigned</p>
+                    <h3 class="fw-bold text-danger mb-0">@ViewBag.TeamUnassignedTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">High / Critical</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.TeamHighPriorityTickets</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-5">
+    <div class="card-header bg-white">
+        <h5 class="mb-0 fw-bold">Recent Team Tickets</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Ticket No.</th>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th>Requested By</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (recentTeamTickets.Any())
+                {
+                    foreach (var ticket in recentTeamTickets)
+                    {
+                        <tr>
+                            <td>@ticket.TicketNumber</td>
+                            <td>@ticket.Title</td>
+                            <td>@ticket.Priority</td>
+                            <td>@ticket.Status</td>
+                            <td>@ticket.AssignedTo</td>
+                            <td>@ticket.RequestedBy</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">No team tickets found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<hr class="my-5" />
+
+<!-- PERSONAL / EMPLOYEE SECTION -->
+<div class="mb-4">
+    <h4 class="fw-bold mb-3">My Ticket Summary</h4>
+    <p class="text-muted mb-3">This section shows your personal tickets as an employee-user of the system.</p>
+
+    <div class="row g-3">
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">My Total</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.MyTotalTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">My Open</p>
+                    <h3 class="fw-bold text-primary mb-0">@ViewBag.MyOpenTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">My In Progress</p>
+                    <h3 class="fw-bold text-warning mb-0">@ViewBag.MyInProgressTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">My Resolved</p>
+                    <h3 class="fw-bold text-success mb-0">@ViewBag.MyResolvedTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">My Unassigned</p>
+                    <h3 class="fw-bold text-danger mb-0">@ViewBag.MyUnassignedTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100 d-flex justify-content-center">
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    <a asp-controller="Manager" asp-action="MyTickets" class="btn btn-primary w-100">
+                        Open My Tickets
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white">
+        <h5 class="mb-0 fw-bold">Recent My Tickets</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Ticket No.</th>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th>Date Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (recentMyTickets.Any())
+                {
+                    foreach (var ticket in recentMyTickets)
+                    {
+                        <tr>
+                            <td>@ticket.TicketNumber</td>
+                            <td>@ticket.Title</td>
+                            <td>@ticket.Priority</td>
+                            <td>@ticket.Status</td>
+                            <td>@ticket.AssignedTo</td>
+                            <td>@ticket.DateCreated.ToString("MMM dd, yyyy")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">You have not created any tickets yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>
