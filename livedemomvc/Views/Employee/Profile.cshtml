@@ -1,0 +1,105 @@
+﻿@model livedemomvc.Models.Employee
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">My Profile</h2>
+        <p class="text-muted mb-0">View your employee information and uploaded files.</p>
+    </div>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                @if (!string.IsNullOrWhiteSpace(Model.ProfilePicturePath))
+                {
+                    <img src="@Model.ProfilePicturePath"
+                         alt="Profile Picture"
+                         style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 2px solid #dee2e6;" />
+                }
+                else
+                {
+                    <div class="border rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                         style="width: 160px; height: 160px; background-color: #f8f9fa; color: #6c757d;">
+                        No Photo
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-8">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Employee Code</label>
+                        <input class="form-control" value="@Model.EmployeeCode" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Full Name</label>
+                        <input class="form-control" value="@Model.FullName" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input class="form-control" value="@Model.Email" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Department</label>
+                        <input class="form-control" value="@Model.Department" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Job Role</label>
+                        <input class="form-control" value="@Model.Role" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Login Role</label>
+                        <input class="form-control" value="@Model.LoginRole" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Username</label>
+                        <input class="form-control" value="@Model.Username" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Status</label>
+                        <input class="form-control" value="@Model.Status" readonly />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Letter of Appointment / Contract</label>
+                        @if (!string.IsNullOrWhiteSpace(Model.ContractFilePath))
+                        {
+                            <div>
+                                <a href="@Model.ContractFilePath" target="_blank" class="btn btn-outline-primary">
+                                    View Contract File
+                                </a>
+                                <div class="small text-muted mt-2">
+                                    @(Model.ContractOriginalFileName ?? "Contract File")
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <input class="form-control" value="No contract uploaded." readonly />
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

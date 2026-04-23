@@ -1,10 +1,209 @@
-﻿@{
+﻿@using livedemomvc.Models
+
+@{
     ViewData["Title"] = "Employee Dashboard";
-    ViewBag.UserInfo = "Welcome, Employee";
+
+    var recentMyTickets = ViewBag.RecentMyTickets as List<Ticket> ?? new List<Ticket>();
+    var recentAssignedTickets = ViewBag.RecentAssignedTickets as List<Ticket> ?? new List<Ticket>();
 }
 
-<h2 class="fw-bold mb-4">Employee Dashboard</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Employee Dashboard</h2>
+        <p class="text-muted mb-0">Track your submitted tickets and the tickets assigned to you.</p>
+    </div>
+</div>
 
-<div class="card p-3 shadow-sm">
-    <p>This is the employee dashboard.</p>
+<!-- MY TICKETS SECTION -->
+<div class="mb-4">
+    <h4 class="fw-bold mb-3">My Ticket Summary</h4>
+
+    <div class="row g-3">
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">My Total</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.MyTotalTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Open</p>
+                    <h3 class="fw-bold text-primary mb-0">@ViewBag.MyOpenTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">In Progress</p>
+                    <h3 class="fw-bold text-warning mb-0">@ViewBag.MyInProgressTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Resolved</p>
+                    <h3 class="fw-bold text-success mb-0">@ViewBag.MyResolvedTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Unassigned</p>
+                    <h3 class="fw-bold text-danger mb-0">@ViewBag.MyUnassignedTickets</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-2">
+            <div class="card shadow-sm border-0 h-100 d-flex justify-content-center">
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    <a asp-controller="Employee" asp-action="MyTickets" class="btn btn-primary w-100">
+                        Open My Tickets
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-5">
+    <div class="card-header bg-white">
+        <h5 class="mb-0 fw-bold">Recent My Tickets</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Ticket No.</th>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th>Date Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (recentMyTickets.Any())
+                {
+                    foreach (var ticket in recentMyTickets)
+                    {
+                        <tr>
+                            <td>@ticket.TicketNumber</td>
+                            <td>@ticket.Title</td>
+                            <td>@ticket.Priority</td>
+                            <td>@ticket.Status</td>
+                            <td>@ticket.AssignedTo</td>
+                            <td>@ticket.DateCreated.ToString("MMM dd, yyyy")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">You have not created any tickets yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<hr class="my-5" />
+
+<!-- ASSIGNED TO ME SECTION -->
+<div class="mb-4">
+    <h4 class="fw-bold mb-3">Tickets Assigned To Me</h4>
+    <p class="text-muted mb-3">This section shows the tickets currently assigned to you for work or follow-up.</p>
+
+    <div class="row g-3">
+        <div class="col-md-3 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Assigned To Me</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.AssignedToMeTotal</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Open</p>
+                    <h3 class="fw-bold text-primary mb-0">@ViewBag.AssignedToMeOpen</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">In Progress</p>
+                    <h3 class="fw-bold text-warning mb-0">@ViewBag.AssignedToMeInProgress</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Resolved</p>
+                    <h3 class="fw-bold text-success mb-0">@ViewBag.AssignedToMeResolved</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white">
+        <h5 class="mb-0 fw-bold">Recent Tickets Assigned To Me</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Ticket No.</th>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Requested By</th>
+                    <th>Date Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (recentAssignedTickets.Any())
+                {
+                    foreach (var ticket in recentAssignedTickets)
+                    {
+                        <tr>
+                            <td>@ticket.TicketNumber</td>
+                            <td>@ticket.Title</td>
+                            <td>@ticket.Priority</td>
+                            <td>@ticket.Status</td>
+                            <td>@ticket.RequestedBy</td>
+                            <td>@ticket.DateCreated.ToString("MMM dd, yyyy")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">No tickets are assigned to you yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>

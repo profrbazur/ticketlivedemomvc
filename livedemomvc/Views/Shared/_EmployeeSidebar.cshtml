@@ -1,15 +1,26 @@
 ﻿<div class="sidebar">
-    <h3>EMPLOYEE MENU</h3>
+    <h3>MENU</h3>
 
     <a asp-controller="Employee" asp-action="Dashboard"
        class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
         Dashboard
     </a>
 
-    <a href="#">My Tickets</a>
-    <a href="#">Create Ticket</a>
-    <a href="#">Profile</a>
-    <a asp-controller="Home" asp-action="Logout" class="logout-link">
+    <div class="sidebar-label mt-3">Tickets</div>
+
+    <a asp-controller="Employee" asp-action="MyTickets"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "MyTickets" ? "active" : "")">
+        My Tickets
+    </a>
+
+    <hr class="sidebar-divider" />
+
+    <a asp-controller="Employee" asp-action="Profile"
+       class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Profile" ? "active" : "")">
+        Profile
+    </a>
+
+    <a asp-controller="Home" asp-action="Logout" class="logout-link mt-3">
         Logout
     </a>
 </div>
